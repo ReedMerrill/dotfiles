@@ -46,6 +46,39 @@ return {
 					desc = "Update the value of a metadata tag under the cursor",
 					modes = { "n" },
 				},
+				["<leader>tq"] = {
+					rhs = function()
+						local bufnr = vim.api.nvim_get_current_buf()
+						local items = {}
+						for lnum, line in ipairs(vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)) do
+							local col, date = line:find("@due%(([^)]*)%)")
+							-- the buffer shows the checked marker (✔); [x] is a fallback for unconverted lines
+							local checked = line:match("^%s*[-*+]%s+✔") or line:match("^%s*[-*+]%s+%[[xX]%]")
+							if col and not checked then
+								date = line:match("@due%(([^)]*)%)")
+								table.insert(items, {
+									bufnr = bufnr,
+									lnum = lnum,
+									col = col,
+									text = vim.trim(line),
+									due = date,
+								})
+							end
+						end
+						-- soonest first; YY-MM-DD sorts correctly as a string
+						table.sort(items, function(a, b)
+							return a.due < b.due
+						end)
+						vim.fn.setqflist({}, " ", { title = "Due todos", items = items })
+						if #items > 0 then
+							vim.cmd("copen")
+						else
+							vim.notify("No @due items in this buffer")
+						end
+					end,
+					desc = "Due todos to quickfix (soonest first)",
+					modes = { "n" },
+				},
 				["<leader>t]"] = {
 					rhs = "<cmd>Checkmate metadata jump_next<CR>",
 					desc = "Move cursor to next metadata tag",
@@ -115,6 +148,26 @@ return {
 						require("checkmate").set_todo_state(todo, "unchecked")
 					end,
 					sort_order = 10,
+				},
+				due = {
+					style = function(context)
+						local y, m, d = context.value:match("^(%d%d)-(%d%d)-(%d%d)")
+						if not y then
+							return { fg = "#ff79c6" }
+						end
+						local due_t = os.time({ year = 2000 + tonumber(y), month = tonumber(m), day = tonumber(d), hour = 23, min = 59 })
+						if due_t < os.time() then
+							return { fg = "#ff5555", bold = true } -- overdue
+						end
+						return { fg = "#ff79c6" }
+					end,
+					get_value = function()
+						return tostring(os.date("%y-%m-%d", os.time() + 7 * 24 * 60 * 60))
+					end,
+					key = "<leader>tD",
+					sort_order = 15,
+					jump_to_on_insert = "value",
+					select_on_insert = true,
 				},
 				priority = {
 					style = function(context)
