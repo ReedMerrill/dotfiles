@@ -6,5 +6,5 @@ cat >"$f"
 if head -c 4000 "$f" | grep -qiE '<(html|!doctype|body|div|table|td|br|p)[ >/]'; then
 	textutil -stdin -format html -convert txt -stdout <"$f"
 else
-	colorize <"$f"
+	cat "$f"
 fi
