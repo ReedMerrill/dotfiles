@@ -1,0 +1,10 @@
+#!/bin/sh
+# text/plain parts that are really HTML: render them as text with macOS textutil.
+f=$(mktemp)
+trap 'rm -f "$f"' EXIT
+cat >"$f"
+if head -c 4000 "$f" | grep -qiE '<(html|!doctype|body|div|table|td|br|p)[ >/]'; then
+	textutil -stdin -format html -convert txt -stdout <"$f"
+else
+	colorize <"$f"
+fi
