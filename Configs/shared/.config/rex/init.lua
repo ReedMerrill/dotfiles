@@ -199,6 +199,7 @@ float({
 	command = { "yazi" },
 })
 
+rex.unbind("cmd+enter") -- unbind the default "new pane" keymap
 rex.bind("cmd+g", "lazygit_float")
 rex.bind("cmd+shift+t", "scratch_float")
 rex.bind("cmd+;", "yazi_float")
@@ -228,6 +229,7 @@ rex.bind("cmd+w", "client.tab.close")
 rex.bind("ctrl+space>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>h", "pane.split", { direction = "down" })
 rex.bind("ctrl+space>x", "pane.close")
+rex.bind("cmd+x", "pane.close")
 rex.bind("ctrl+space>z", "pane.zoom")
 rex.bind("ctrl+space>r", "client.mode.enter", { name = "resize" })
 rex.mode("resize", { exclusive = true })
