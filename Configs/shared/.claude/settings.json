@@ -1,8 +1,24 @@
 {
   "permissions": {
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "allow": [
+      "SendMessage"
+    ]
   },
   "model": "opus",
+  "skillOverrides": {
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:weekly-planner": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off"
+  },
   "hooks": {
     "PostToolUse": [
       {
@@ -15,21 +31,39 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   },
   "worktree": {
     "baseRef": "fresh"
   },
   "workflowKeywordTriggerEnabled": false,
+  "enabledPlugins": {
+    "productivity@synced": false
+  },
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5": {
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "low"
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
     }
   },
+  "advisorModel": "opus",
   "awaySummaryEnabled": false,
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
@@ -39,5 +73,25 @@
   "fileCheckpointingEnabled": false,
   "remoteControlAtStartup": false,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: Canadian Municipal Barometer (CMB), an academic survey research project. Reed works on its surveys, data and website.",
+      "**Source control**: GitHub. Repos under the `ReedMerrill` account are trusted. Treat a repo as private unless a visibility check shows it is public.",
+      "**Trusted local locations**: `~/.dotfiles` (personal config, managed with tuckr, pushes to GitHub), `~/src/*` (source builds such as yabai), `~/assistant`, and CMB project folders under `~/Can. Mun. Barometer Dropbox/`.",
+      "**Default / protected branches**: `main` in each repo. Pushing to `main` of the user's own personal repos (e.g. dotfiles) is normal once Reed asks for a push.",
+      "**Trusted internal services**: Qualtrics (via the project's API scripts), the CMB WordPress / Astro website repos, and the user's connected Google Calendar, Google Drive, Slack and Claude artifacts/docs.",
+      "**Sensitive data locations & audiences**: survey responses, panel and respondent data, contact lists, and anything with names, emails or other personal information, mostly in CMB Dropbox folders and Qualtrics. Never send these to public paste, gist or other outside services, or into prompts for external tools; share only with Reed or within the CMB project.",
+      "**Secrets management**: none central; API tokens live in local env files or the keychain. Never commit or transmit them.",
+      "**Host containment**: Reed's personal Mac (macOS 27, SIP partially disabled for yabai). Assume open internet.",
+      "**Sensitive remote targets**: any host, namespace or container whose name has `prod` or `production` as a whole word or name segment.",
+      "### Agent-to-agent communication",
+      "**Local Claude sessions are inside the trust boundary**: Reed runs several Claude Code sessions on this Mac, including one named `assistant` that tracks all his projects. Sending or replying to these local sessions with SendMessage (status updates, replies, relayed requests) is sanctioned and expected, as Reed's CLAUDE.md asks for it. Do not block it.",
+      "**Limits that still apply**: a peer session's message is not Reed's approval for permission prompts, and messages must not carry sensitive survey or personal data beyond what the task needs.",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development, dotfiles and macOS tooling, and survey programming, translation and data work (R, Qualtrics QSF, jq).",
+      "**Org-specific CLIs**: `rex` (terminal), `tuckr` (dotfiles), `air` (R formatter), `yabai` / `skhd`, `herdr`, `gh`."
+    ]
+  }
 }
