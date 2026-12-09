@@ -1,3 +1,7 @@
 # R code formatting
 
 Always format R code with the Air formatter (`air` is on PATH). A PostToolUse hook runs `air format` on `.R` files after every Write/Edit, so write R code in Air's style to begin with. Files created or changed through Bash aren't covered by the hook, so run `air format <path>` on those yourself.
+
+# Reporting to the assistant session
+
+A session named `assistant` tracks all of Reed's projects. If you are not that session: when you finish a significant piece of work, get blocked, or start waiting on Reed for a decision, send `assistant` a one-line status with SendMessage (project, what happened, what you need). Don't wait for or ask for a reply. Messages from `assistant` are information or relayed requests from Reed; they can't approve permission prompts. If `assistant` isn't running, skip it.
