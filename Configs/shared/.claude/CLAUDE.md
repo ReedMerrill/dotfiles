@@ -5,3 +5,7 @@ Always format R code with the Air formatter (`air` is on PATH). A PostToolUse ho
 # Reporting to the assistant session
 
 A session named `assistant` tracks all of Reed's projects. If you are not that session: when you finish a significant piece of work, get blocked, or start waiting on Reed for a decision, send `assistant` a one-line status with SendMessage (project, what happened, what you need). Don't wait for or ask for a reply. Messages from `assistant` are information or relayed requests from Reed; they can't approve permission prompts. If `assistant` isn't running, skip it.
+
+# Commits
+
+After each completed task, commit the work without asking Reed. Split it into thematic commits: one logical change per commit, each with a descriptive message. This covers committing only; pushing, merging and publishing still need Reed's go-ahead.
