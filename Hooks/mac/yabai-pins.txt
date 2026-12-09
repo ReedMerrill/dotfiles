@@ -1,0 +1,15 @@
+# yabai source build, installed by post_yabai.sh on `tuckr set mac`.
+#
+# Upstream yabai has no macOS 27 support, so yabai is built from a fork with
+# the upstream master merged in (conflicts resolved in upstream's favour).
+#
+# Format: NAME URL COMMIT
+#   fork      the base branch that gets checked out
+#   upstream  merged into the fork with `git merge -X theirs`
+#
+# To bump, edit the commits and re-run the hook, or merge by hand in
+# ~/src/yabai, run `make install-local`, and refresh the pins with:
+#   Hooks/mac/post_yabai.sh --freeze > Hooks/mac/yabai-pins.txt
+
+fork https://github.com/AhsanFazal/yabai.git ad8d5adfdc39c76399599ae79a264f2525f6ca5e
+upstream https://github.com/asmvik/yabai.git b96339d1f8c2bbb45387154da830e96c987a116c

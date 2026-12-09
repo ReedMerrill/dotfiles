@@ -33,3 +33,13 @@ Hooks/shared/post_herdr_plugins.sh --freeze > Hooks/shared/herdr-plugins.txt
 ```
 
 Plugin config files (e.g. `plugins/config/fullerzz.sesh/config.toml`) live under `Configs/shared/.config/herdr/` and need a matching exception in `.gitignore`.
+
+# yabai
+
+yabai is built from source, not Homebrew: upstream has no macOS 27 support, so it's the AhsanFazal fork with upstream master merged in. Both commits are pinned in `Hooks/mac/yabai-pins.txt`. `Hooks/mac/post_yabai.sh` runs on `tuckr set mac`; if `~/src/yabai` isn't installed at the pinned commits, it clones the fork there, merges upstream with `-X theirs` on a `dotfiles-pinned` branch, and runs `make install-local` (installs to `/opt/homebrew/bin/yabai`). That asks for sudo and needs the self-signed `yabai-cert` code-signing certificate in the login keychain, so create the cert first on a new Mac. Don't `brew install yabai`; it would overwrite the build.
+
+To bump, edit the commits in the pin file and re-run the hook, or merge by hand in `~/src/yabai`, run `make install-local`, and refresh the pins:
+
+```bash
+Hooks/mac/post_yabai.sh --freeze > Hooks/mac/yabai-pins.txt
+```
