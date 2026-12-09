@@ -9,3 +9,7 @@ A session named `assistant` tracks all of Reed's projects. If you are not that s
 # Commits
 
 After each completed task, commit the work without asking Reed. Split it into thematic commits: one logical change per commit, each with a descriptive message. This covers committing only; pushing, merging and publishing still need Reed's go-ahead.
+
+# Slack messages
+
+When writing Slack messages for Reed, only create drafts; never send them. Don't use named hyperlinks; paste the raw URL instead.
