@@ -12,4 +12,4 @@ After each completed task, commit the work without asking Reed. Split it into th
 
 # Slack messages
 
-When writing Slack messages for Reed, only create drafts; never send them. Don't use named hyperlinks; paste the raw URL instead.
+When writing Slack messages for Reed, only create drafts; never send them. Don't use named hyperlinks; paste the raw URL instead. Before drafting a reply, read back through the conversation (at least the last ~500 words, including Reed's own recent messages) so the draft doesn't repeat or contradict what was already said.
