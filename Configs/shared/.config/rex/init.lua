@@ -130,6 +130,7 @@ open_or_focus(
 	"nvim tasks/next.todo.md"
 )
 open_or_focus("open_files", "Open Files Session", "files", home, "yazi")
+open_or_focus("open_assistant", "Open Assistant Session", "assistant", home .. "/assistant", "assistant")
 
 local terminal = "com.superlogical.terminal"
 
@@ -206,6 +207,7 @@ rex.bind("cmd+;", "yazi_float")
 rex.bind("cmd+p", "client.palette.toggle")
 rex.bind("ctrl+space>j", "open_notes")
 rex.bind("ctrl+space>k", "open_files")
+rex.bind("ctrl+space>l", "open_assistant")
 rex.bind("ctrl+space>,", "client.settings")
 rex.bind("ctrl+space>shift+r", "client.config.reload")
 rex.bind("ctrl+s", "session_switch")
