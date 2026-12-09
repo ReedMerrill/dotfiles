@@ -43,3 +43,11 @@ To bump, edit the commits in the pin file and re-run the hook, or merge by hand 
 ```bash
 Hooks/mac/post_yabai.sh --freeze > Hooks/mac/yabai-pins.txt
 ```
+
+# neomutt OAuth
+
+neomutt gets its Microsoft OAuth token from `~/Scripts/mutt_oauth2.py` (tracked in `Configs/shared/Scripts/`). The token itself, `~/Scripts/mutt_token`, is a secret and is gitignored. When the refresh token expires, re-authorize with the browser flow; `devicecode` fails at the token step (AADSTS7000218) for this registration:
+
+```bash
+~/Scripts/mutt_oauth2.py ~/Scripts/mutt_token --verbose --authorize --authflow localhostauthcode
+```

@@ -14,3 +14,6 @@ Configs/shared/.config/herdr/plugins/config/*
 !Configs/shared/.config/herdr/plugins/config/fullerzz.sesh/
 Configs/shared/.config/herdr/plugins/config/fullerzz.sesh/*
 !Configs/shared/.config/herdr/plugins/config/fullerzz.sesh/config.toml
+
+# OAuth tokens written by mutt_oauth2.py; never commit them.
+mutt_token
