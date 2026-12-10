@@ -77,12 +77,12 @@ function y() {
 }
 
 ################################################################################
-# Claude assistant session - the startup prompt recreates its in-memory cron
-# jobs, which vanish on restart. Extra args (e.g. --continue) pass through.
+# Claude assistant session - /startup (in ~/assistant) recreates its in-memory
+# cron jobs, which vanish on restart, and catches up on its notes.
+# Extra args (e.g. --continue) pass through.
 
 function assistant() {
-  cd ~/assistant && claude --name assistant "$@" \
-    "Startup: run CronList and recreate any missing jobs from schedule.md, then confirm in one line."
+  cd ~/assistant && claude --name assistant "$@" "/startup"
 }
 
 ################################################################################
